@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - أكاديمية عائشة بخيت</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo-section">
+                    <div class="logo">🎓</div>
+                    <h2>أكاديمية عائشة بخيت</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="results.html">الاستعلام عن النتائج</a></li>
+                    <li><a href="#" onclick="logout()" class="logout-btn">تسجيل الخروج</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>لوحة التحكم</h1>
+                <p>إدارة بيانات الطلاب والنتائج</p>
+            </div>
+
+            <!-- Dashboard Tabs -->
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" onclick="showTab('add-student', event)">إضافة طالب</button>
+                <button class="tab-btn" onclick="showTab('view-students', event)">عرض الطلاب</button>
+                <button class="tab-btn" onclick="showTab('upload-results', event)">رفع النتائج</button>
+            </div>
+
+            <!-- Add Student Tab -->
+            <div id="add-student" class="tab-content active">
+                <div class="form-container">
+                    <h2>إضافة طالب جديد</h2>
+                    <form id="addStudentForm" class="student-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="studentNameAdd">اسم الطالب</label>
+                                <input type="text" id="studentNameAdd" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cardNumberAdd">رقم البطاقة</label>
+                                <input type="text" id="cardNumberAdd" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="seatNumberAdd">رقم الجلوس</label>
+                                <input type="text" id="seatNumberAdd" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="academicYearAdd">السنة الدراسية</label>
+                                <select id="academicYearAdd" required>
+                                    <option value="2024-2025">2024-2025</option>
+                                    <option value="2023-2024">2023-2024</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="academicStageAdd">المرحلة الدراسية</label>
+                                <select id="academicStageAdd" required>
+                                    <option value="">اختر المرحلة</option>
+                                    <option value="ابتدائي">ابتدائي</option>
+                                    <option value="متوسط">متوسط</option>
+                                    <option value="ثانوي">ثانوي</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="academicClassAdd">الصف الدراسي</label>
+                                <select id="academicClassAdd" required disabled>
+                                    <option value="">اختر الصف</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentClassAdd">الفصل</label>
+                                <input type="text" id="studentClassAdd" required>
+                            </div>
+                        </div>
+                        
+                        <p class="info-message">يمكن إضافة الدرجات لاحقاً من خلال خيار التعديل في قائمة الطلاب.</p>
+
+                        <button type="submit" class="btn btn-primary">إضافة الطالب</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- View Students Tab -->
+            <div id="view-students" class="tab-content">
+                <div class="students-list">
+                    <h2>قائمة الطلاب</h2>
+                    <div class="search-box">
+                        <input type="text" id="searchStudent" placeholder="البحث عن طالب...">
+                    </div>
+                    <div class="students-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>رقم البطاقة</th>
+                                    <th>رقم الجلوس</th>
+                                    <th>السنة الدراسية</th>
+                                    <th>المرحلة</th>
+                                    <th>الصف</th>
+                                    <th>الفصل</th>
+                                    <th>المجموع</th>
+                                    <th>النسبة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody">
+                                <!-- البيانات ستضاف هنا -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Results Tab -->
+            <div id="upload-results" class="tab-content">
+                <div class="upload-container">
+                    <h2>رفع ملف النتائج</h2>
+                    <div class="upload-info">
+                        <p>يمكنك رفع ملف Excel يحتوي على النتائج. يجب أن يحتوي الملف على الأعمدة التالية:</p>
+                        <ul>
+                            <li>اسم الطالب</li>
+                            <li>رقم البطاقة</li>
+                            <li>رقم الجلوس</li>
+                            <li>المرحلة</li>
+                            <li>الصف</li>
+                            <li>الفصل</li>
+                            <li>درجات المواد (اللغة العربية، الرياضيات، العلوم، إلخ)</li>
+                        </ul>
+                    </div>
+                    <div class="file-upload">
+                        <input type="file" id="resultsFile" accept=".xlsx,.xls,.csv">
+                        <button onclick="uploadResults()" class="btn btn-primary">رفع الملف</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success/Error Messages -->
+    <div id="successMessage" class="success-message" style="display: none;">
+        <p>تم إضافة الطالب بنجاح!</p>
+    </div>
+
+    <div id="errorMessageDash" class="error-message" style="display: none;">
+        <p>حدث خطأ، يرجى المحاولة مرة أخرى</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo">🎓</div>
+                        <h3>أكاديمية عائشة بخيت</h3>
+                    </div>
+                    <p>نبني المستقبل بالعلم والمعرفة</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="results.html">النتائج</a></li>
+                        <li><a href="admin.html">الإدارة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <div class="contact-info">
+                        <p>📍 ود مدني، ولاية الجزيرة، السودان</p>
+                        <p>📞 +249 90 185 7021</p>
+                        <p>✉️ mdmagdi33@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 أكاديمية عائشة بخيت التعليمية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

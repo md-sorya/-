@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاستعلام عن النتائج - أكاديمية عائشة بخيت</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo-section">
+                    <div class="logo">🎓</div>
+                    <h2>أكاديمية عائشة بخيت</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="results.html" class="active">الاستعلام عن النتائج</a></li>
+                    <li><a href="admin.html">دخول الإدارة</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Results Section -->
+    <section class="results-section">
+        <div class="container">
+            <div class="results-header">
+                <h1>الاستعلام عن النتائج</h1>
+                <p>أدخل بياناتك للاستعلام عن نتيجة الامتحانات</p>
+            </div>
+
+            <!-- Search Form -->
+            <div class="results-form-container">
+                <form id="resultsForm" class="results-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="cardNumber">رقم البطاقة</label>
+                            <input type="text" id="cardNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="seatNumber">رقم الجلوس</label>
+                            <input type="text" id="seatNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="academicYear">السنة الدراسية</label>
+                            <select id="academicYear" required>
+                                <option value="">اختر السنة الدراسية</option>
+                                <option value="2024-2025">2024-2025</option>
+                                <option value="2023-2024">2023-2024</option>
+                                <option value="2022-2023">2022-2023</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="academicStage">المرحلة الدراسية</label>
+                            <select id="academicStage" required>
+                                <option value="">اختر المرحلة</option>
+                                <option value="ابتدائي">ابتدائي</option>
+                                <option value="متوسط">متوسط</option>
+                                <option value="ثانوي">ثانوي</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="academicClass">الصف الدراسي</label>
+                            <select id="academicClass" required disabled>
+                                <option value="">اختر الصف</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="semester">الفصل الدراسي</label>
+                            <select id="semester" required>
+                                <option value="">اختر الفصل الدراسي</option>
+                                <option value="first">الفصل الأول</option>
+                                <option value="second">الفصل الثاني</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">عرض النتيجة</button>
+                </form>
+            </div>
+
+            <!-- Results Display -->
+            <div id="resultsDisplay" class="results-display" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h2>نتيجة الطالب</h2>
+                        <div class="student-info">
+                            <p><strong>الاسم:</strong> <span id="studentName"></span></p>
+                            <p><strong>رقم الجلوس:</strong> <span id="displaySeatNumber"></span></p>
+                            <p><strong>المرحلة:</strong> <span id="displayStage"></span></p>
+                            <p><strong>الصف:</strong> <span id="displayAcademicClass"></span></p>
+                            <p><strong>الفصل:</strong> <span id="displayClass"></span></p>
+                            <p><strong>الفصل الدراسي:</strong> <span id="displaySemester"></span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="grades-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>المادة</th>
+                                    <th>الدرجة</th>
+                                    <th>النهاية العظمى</th>
+                                    <th>التقدير</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gradesTableBody">
+                                <!-- الدرجات ستضاف هنا ديناميكياً -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="result-summary">
+                        <div class="summary-item">
+                            <span class="summary-label">المجموع الكلي:</span>
+                            <span class="summary-value" id="totalScore"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">النسبة المئوية:</span>
+                            <span class="summary-value" id="percentage"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">التقدير النهائي:</span>
+                            <span class="summary-value" id="finalGrade"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">حالة النجاح:</span>
+                            <span class="summary-value" id="passStatus"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message" style="display: none;">
+                <p>عذراً، لم يتم العثور على النتيجة. يرجى التأكد من صحة البيانات المدخلة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo">🎓</div>
+                        <h3>أكاديمية عائشة بخيت</h3>
+                    </div>
+                    <p>نبني المستقبل بالعلم والمعرفة</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="results.html">النتائج</a></li>
+                        <li><a href="admin.html">الإدارة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <div class="contact-info">
+                        <p>📍 ود مدني، ولاية الجزيرة، السودان</p>
+                        <p>📞 +249 90 185 7021</p>
+                        <p>✉️ mdmagdi33@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 أكاديمية عائشة بخيت التعليمية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
